@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black-Scholes Options Pricing Heatmap</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Black-Scholes Options Pricing</h1>
+            <p class="subtitle">Interactive Heatmap with Greeks</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls-panel">
+                <h2>Parameters</h2>
+                
+                <div class="input-group">
+                    <label for="spotPrice">Spot Price (S)</label>
+                    <input type="number" id="spotPrice" value="100" step="1" min="1">
+                    <span class="unit">$</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="strikePrice">Strike Price (K)</label>
+                    <input type="number" id="strikePrice" value="100" step="1" min="1">
+                    <span class="unit">$</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="timeToExpiry">Time to Expiry (T)</label>
+                    <input type="number" id="timeToExpiry" value="1" step="0.1" min="0.01">
+                    <span class="unit">years</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="riskFreeRate">Risk-Free Rate (r)</label>
+                    <input type="number" id="riskFreeRate" value="0.05" step="0.01" min="0">
+                    <span class="unit">%</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="volatility">Volatility (σ)</label>
+                    <input type="number" id="volatility" value="0.2" step="0.01" min="0.01">
+                    <span class="unit">%</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="dividendYield">Dividend Yield (q)</label>
+                    <input type="number" id="dividendYield" value="0" step="0.01" min="0">
+                    <span class="unit">%</span>
+                </div>
+
+                <div class="option-type">
+                    <label>Option Type</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="optionType" value="call" checked>
+                            <span>Call</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="optionType" value="put">
+                            <span>Put</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="greek-selector">
+                    <label for="greekType">Display Greek</label>
+                    <select id="greekType">
+                        <option value="price">Option Price</option>
+                        <option value="delta">Delta (Δ)</option>
+                        <option value="gamma">Gamma (Γ)</option>
+                        <option value="theta">Theta (Θ)</option>
+                        <option value="vega">Vega (ν)</option>
+                        <option value="rho">Rho (ρ)</option>
+                    </select>
+                </div>
+
+                <div class="heatmap-axes">
+                    <h3>Heatmap Axes</h3>
+                    <div class="input-group">
+                        <label for="xAxis">X-Axis</label>
+                        <select id="xAxis">
+                            <option value="spot">Spot Price</option>
+                            <option value="strike">Strike Price</option>
+                            <option value="time">Time to Expiry</option>
+                            <option value="volatility" selected>Volatility</option>
+                            <option value="rate">Risk-Free Rate</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="yAxis">Y-Axis</label>
+                        <select id="yAxis">
+                            <option value="spot" selected>Spot Price</option>
+                            <option value="strike">Strike Price</option>
+                            <option value="time">Time to Expiry</option>
+                            <option value="volatility">Volatility</option>
+                            <option value="rate">Risk-Free Rate</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="update-btn" onclick="updateHeatmap()">Update Heatmap</button>
+            </div>
+
+            <div class="visualization-panel">
+                <div class="current-values">
+                    <h3>Current Values</h3>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <span class="value-label">Price:</span>
+                            <span class="value-number" id="currentPrice">-</span>
+                        </div>
+                        <div class="value-item">
+                            <span class="value-label">Delta:</span>
+                            <span class="value-number" id="currentDelta">-</span>
+                        </div>
+                        <div class="value-item">
+                            <span class="value-label">Gamma:</span>
+                            <span class="value-number" id="currentGamma">-</span>
+                        </div>
+                        <div class="value-item">
+                            <span class="value-label">Theta:</span>
+                            <span class="value-number" id="currentTheta">-</span>
+                        </div>
+                        <div class="value-item">
+                            <span class="value-label">Vega:</span>
+                            <span class="value-number" id="currentVega">-</span>
+                        </div>
+                        <div class="value-item">
+                            <span class="value-label">Rho:</span>
+                            <span class="value-number" id="currentRho">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="heatmap"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="blackscholes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

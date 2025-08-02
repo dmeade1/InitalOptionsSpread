@@ -1,0 +1,19 @@
+{
+  "name": "initial-options-spread",
+  "version": "1.0.0",
+  "description": "Interactive Black-Scholes options pricing heatmap with Greeks",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "live-server"
+  },
+  "keywords": [
+    "options",
+    "black-scholes",
+    "greeks",
+    "heatmap",
+    "finance"
+  ],
+  "author": "",
+  "license": "MIT"
+}
